@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4 text-center" style="max-width: 600px; border-radius: 15px; background: rgba(255, 255, 255, 0.95);">
+        
+        <!-- Icon -->
+        <div class="mb-3">
+            <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(145deg, #3a8ef6, #5bb4ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0px 4px 10px rgba(0,0,0,0.2);">
+                <i class="fas fa-robot fa-2x text-white"></i>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <h3 class="fw-bold mb-3 text-dark">Train Recognition Model</h3>
+        
+        <!-- Description -->
+        <p class="text-muted mb-4">
+            This process will analyze all registered student data and update the face recognition model for improved accuracy.
+        </p>
+
+        <!-- Buttons -->
+        <form method="POST">
+            <button type="submit" class="btn btn-success px-4 me-2">Train Model</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary px-4">Cancel</a>
+        </form>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register Student{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="max-width: 500px; width: 100%; border-radius: 15px; background: rgba(255, 255, 255, 0.95);">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold"><i class="bi bi-camera-fill text-primary"></i> Register Student</h3>
+            <p class="text-muted mb-0">Capture images of new students for recognition.</p>
+        </div>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="enrollment" class="form-label fw-semibold">Enrollment Number</label>
+                <input type="text" class="form-control form-control-lg" id="enrollment" name="enrollment" placeholder="Enter enrollment number" required>
+            </div>
+            <div class="mb-3">
+                <label for="name" class="form-label fw-semibold">Student Name</label>
+                <input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="Enter student name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email (optional)</label>
+                <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="student@example.com">
+            </div>
+            <div class="mb-4">
+                <label for="samples" class="form-label fw-semibold">Number of Samples</label>
+                <input type="number" class="form-control form-control-lg" id="samples" name="samples" value="70" required>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success btn-lg">📷 Start Capture</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

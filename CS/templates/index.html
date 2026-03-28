@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-4 text-white">
+    <h1 class="fw-bold">Face Recognition Attendance Management System</h1>
+    <p>Streamlined, accurate, and secure attendance tracking.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <a href="{{ url_for('register') }}" class="text-decoration-none">
+            <div class="card dashboard-card bg-primary text-white text-center p-4">
+                <div class="fs-1 mb-3">📷</div>
+                <h3 class="fw-bold">Register</h3>
+                <p>Capture images of new students for recognition.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{{ url_for('train') }}" class="text-decoration-none">
+            <div class="card dashboard-card bg-success text-white text-center p-4">
+                <div class="fs-1 mb-3">🛠️</div>
+                <h3 class="fw-bold">Train Model</h3>
+                <p>Process and train the face recognition system.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{{ url_for('auto_attendance') }}" class="text-decoration-none">
+            <div class="card dashboard-card bg-warning text-dark text-center p-4">
+                <div class="fs-1 mb-3">⚡</div>
+                <h3 class="fw-bold">Automatic Attendance</h3>
+                <p>Mark attendance instantly using face recognition.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6">
+        <a href="{{ url_for('manual_attendance') }}" class="text-decoration-none">
+            <div class="card dashboard-card bg-info text-white text-center p-4">
+                <div class="fs-1 mb-3">✏️</div>
+                <h3 class="fw-bold">Manual Attendance</h3>
+                <p>Manually input attendance records if needed.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6">
+        <a href="{{ url_for('admin') }}" class="text-decoration-none">
+            <div class="card dashboard-card bg-danger text-white text-center p-4">
+                <div class="fs-1 mb-3">📋</div>
+                <h3 class="fw-bold">Admin Panel</h3>
+                <p>View and manage registered student records.</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

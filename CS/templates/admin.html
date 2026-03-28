@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="max-width: 400px; width: 100%; border-radius: 15px; background: rgba(255, 255, 255, 0.95);">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold" style="color: black;">🔑 Admin Login</h3>
+            <p class="mb-0" style="color: black;">Please enter your credentials</p>
+        </div>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-semibold" style="color: black;">Username</label>
+                <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Enter username" required>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label fw-semibold" style="color: black;">Password</label>
+                <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Enter password" required>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Login</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

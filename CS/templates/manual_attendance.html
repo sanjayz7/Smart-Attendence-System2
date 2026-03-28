@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="max-width: 500px; width: 100%; border-radius: 15px; background: rgba(255, 255, 255, 0.95);">
+        
+        <!-- Title -->
+        <h3 class="fw-bold mb-4 text-center text-dark">Manual Attendance</h3>
+        
+        <!-- Form -->
+        <form method="POST">
+            <!-- Subject -->
+            <div class="mb-3">
+                <label for="subject" class="form-label fw-semibold">Subject</label>
+                <input type="text" class="form-control rounded-3" id="subject" name="subject" placeholder="Enter subject" required>
+            </div>
+
+            <!-- Enrollment -->
+            <div class="mb-3">
+                <label for="enrollment" class="form-label fw-semibold">Enrollment</label>
+                <input type="text" class="form-control rounded-3" id="enrollment" name="enrollment" placeholder="Enter enrollment number">
+            </div>
+
+            <!-- Student Name -->
+            <div class="mb-4">
+                <label for="student" class="form-label fw-semibold">Student Name</label>
+                <input type="text" class="form-control rounded-3" id="student" name="student" placeholder="Enter student name">
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between">
+                <button type="submit" name="action" value="add" class="btn btn-primary px-4">Add</button>
+                <button type="submit" name="action" value="save" class="btn btn-success px-4">Save</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+        </form>
+
+        <!-- Attendance Table -->
+        {% if memory %}
+        <div class="mt-4">
+            <h6 class="fw-bold">Current Entries:</h6>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Enrollment</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in memory %}
+                        <tr>
+                            <td>{{ row[0] }}</td>
+                            <td>{{ row[1] }}</td>
+                            <td>{{ row[2] }}</td>
+                            <td>{{ row[3] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Face Attendance System" }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="{{ page_class }}">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">FAMS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'register' else '' }}" href="{{ url_for('register') }}"><i class="bi bi-person-plus me-1"></i>Register</a></li>
+                <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'train' else '' }}" href="{{ url_for('train') }}"><i class="bi bi-cpu me-1"></i>Train</a></li>
+                <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'auto_attendance' else '' }}" href="{{ url_for('auto_attendance') }}"><i class="bi bi-lightning-charge me-1"></i>Auto Attendance</a></li>
+                <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'manual_attendance' else '' }}" href="{{ url_for('manual_attendance') }}"><i class="bi bi-pencil-square me-1"></i>Manual</a></li>
+                <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'admin' else '' }}" href="{{ url_for('admin') }}"><i class="bi bi-speedometer2 me-1"></i>Admin</a></li>
+                <li class="nav-item d-flex align-items-center ms-2">
+                    <button id="themeToggle" class="btn btn-sm btn-outline-light" type="button" title="Toggle theme">
+                        <i class="bi bi-moon-stars" id="themeToggleIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="alert alert-info alert-dismissible fade show shadow" role="alert">
+                    {{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Auto-dismiss alerts after 4 seconds
+    window.addEventListener('DOMContentLoaded', () => {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach((a) => {
+            setTimeout(() => {
+                const alert = bootstrap.Alert.getOrCreateInstance(a);
+                alert.close();
+            }, 4000);
+        });
+
+        // Persisted theme toggle (Bootstrap 5.3 data-bs-theme)
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+        const storedTheme = localStorage.getItem('preferredTheme');
+        if (storedTheme) {
+            root.setAttribute('data-bs-theme', storedTheme);
+            themeToggleIcon.className = storedTheme === 'dark' ? 'bi bi-brightness-high' : 'bi bi-moon-stars';
+        }
+        function toggleTheme() {
+            const current = root.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-bs-theme', next);
+            localStorage.setItem('preferredTheme', next);
+            themeToggleIcon.className = next === 'dark' ? 'bi bi-brightness-high' : 'bi bi-moon-stars';
+        }
+        if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+
+        // Button spinner on form submit for the clicked submit button
+        let lastClickedSubmit = null;
+        document.body.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[type="submit"], input[type="submit"]');
+            if (btn) {
+                lastClickedSubmit = btn;
+            }
+        }, true);
+        document.body.addEventListener('submit', (e) => {
+            if (lastClickedSubmit && e.target.contains(lastClickedSubmit)) {
+                const btn = lastClickedSubmit;
+                btn.disabled = true;
+                const originalContent = btn.innerHTML;
+                btn.setAttribute('data-original', originalContent);
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Working...';
+                // In case of redirect or full page load, this will be replaced. If not, re-enable after 8s.
+                setTimeout(() => {
+                    try {
+                        btn.disabled = false;
+                        btn.innerHTML = btn.getAttribute('data-original') || originalContent;
+                    } catch (err) {}
+                }, 8000);
+            }
+        }, true);
+    });
+}</script>
+</body>
+</html>
